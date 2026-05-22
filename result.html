@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results | Online Exam System</title>
+    <link rel="stylesheet" href="result.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="result-container">
+        <div class="result-card">
+            <div class="result-header">
+                <i class="ri-medal-line winner-icon"></i>
+                <h1>Examination Result</h1>
+                <p>AFCAT Test Series 2026 - Reasoning Section</p>
+            </div>
+
+            <!-- Pass/Fail Status Badge -->
+            <div id="statusBadge" class="status-badge">Calculating...</div>
+
+            <!-- Score Visualization -->
+            <div class="score-section">
+                <div class="circular-progress">
+                    <span class="progress-value" id="finalScore">0%</span>
+                </div>
+                <p class="score-text">Your Total Score</p>
+            </div>
+
+            <!-- Stats Grid (Requirements from image_83ab80.png) -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="ri-checkbox-circle-fill green"></i>
+                    <div class="stat-info">
+                        <span class="label">Correct Answers</span>
+                        <span class="value" id="correctCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="ri-close-circle-fill red"></i>
+                    <div class="stat-info">
+                        <span class="label">Wrong Answers</span>
+                        <span class="value" id="wrongCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="ri-question-fill blue"></i>
+                    <div class="stat-info">
+                        <span class="label">Unattempted</span>
+                        <span class="value" id="skippedCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-footer">
+                <button class="btn-outline" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+                <button class="btn-primary" onclick="window.print()">Download Report <i class="ri-download-2-line"></i></button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

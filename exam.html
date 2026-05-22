@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Exam | Online Examination System</title>
+    <link rel="stylesheet" href="exam.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Embedded Modal CSS for instant implementation */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 650px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: slideDown 0.3s ease-out;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+        .modal-header {
+            background: #f8fafc;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .modal-header h2 { color: #1e293b; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; margin: 0; }
+        .close-modal-btn { background: none; border: none; font-size: 2rem; color: #94a3b8; cursor: pointer; line-height: 1; }
+        .close-modal-btn:hover { color: #64748b; }
+        .modal-body { padding: 24px; max-height: 60vh; overflow-y: auto; color: #334155; line-height: 1.6; text-align: left; }
+        .modal-body h3 { font-size: 1.1rem; color: #0f172a; margin-top: 20px; margin-bottom: 10px; }
+        .modal-body ul { padding-left: 20px; margin-bottom: 20px; }
+        .modal-body li { margin-bottom: 8px; }
+        .warning-box { background: #fff7ed; border-left: 4px solid #f97316; padding: 15px; border-radius: 4px; margin-top: 25px; color: #9a3412; }
+        .badge-demo { padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; color: white; display: inline-block; }
+        .click-next { background: #4361ee; }
+        .click-clear { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+        .click-bookmark { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .modal-footer { padding: 15px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; }
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="exam-header">
+        <div class="exam-title">AFCAT Test Series 2026 > <span>Reasoning</span></div>
+        <div class="header-actions">
+            <button class="exit-btn" onclick="window.location.href='dashboard.html'">Exit</button>
+            <button class="submit-exam-btn" id="finalSubmit">Review and Submit <i class="ri-send-plane-fill"></i></button>
+        </div>
+    </header>
+
+    <div class="exam-container">
+        <aside class="question-nav">
+            <div class="section-label">Section A</div>
+            <div class="grid" id="questionGrid">
+                </div>
+        </aside>
+
+        <main class="question-area">
+            <div class="question-header">
+                <span id="qNumber">Q: 27</span>
+                <button class="report-btn">Report</button>
+            </div>
+            
+            <div class="question-body">
+                <p id="questionText">Loading question...</p>
+                
+                <div class="options-list" id="optionsContainer">
+                    </div>
+            </div>
+
+            <div class="question-footer">
+                <button class="secondary-btn"><i class="ri-bookmark-line"></i> Bookmark</button>
+                <div class="right-btns">
+                    <button class="secondary-btn" id="clearBtn">Clear Response</button>
+                    <button class="primary-btn" id="nextBtn">Save and Next <i class="ri-arrow-right-s-line"></i></button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="stats-sidebar">
+            <div class="timer-card">
+                <div class="time-display">
+                    <div class="time-unit"><span id="hrs">02</span><small>Hrs</small></div>
+                    <div class="time-sep">:</div>
+                    <div class="time-unit"><span id="mins">59</span><small>Min</small></div>
+                    <div class="time-sep">:</div>
+                    <div class="time-unit"><span id="secs">59</span><small>Sec</small></div>
+                </div>
+            </div>
+
+            <div class="info-btns">
+                <button type="button">About Test</button>
+                <button type="button" id="instructionsBtn">Read Instructions</button>
+            </div>
+
+            <div class="overview-table">
+                <h4>Overview</h4>
+                <div class="stat-row"><span>Total Questions</span> <span>100</span></div>
+                <div class="stat-row"><span>Answered</span> <span class="count green">0</span></div>
+                <div class="stat-row"><span>Not Answered</span> <span class="count red">0</span></div>
+                <div class="stat-row"><span>Marked for Review</span> <span class="count purple">0</span></div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="instructionsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="ri-file-text-line"></i> Exam Instructions</h2>
+                <button class="close-modal-btn" id="closeInstructionsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>General Guidelines:</h3>
+                <ul>
+                    <li><strong>Total Questions:</strong> 100 questions covering the exam syllabus.</li>
+                    <li><strong>Duration:</strong> You have exactly 3 hours (180 minutes) to complete the test.</li>
+                    <li><strong>Marking Scheme:</strong> Each correct answer awards marks. There is no negative marking.</li>
+                </ul>
+
+                <h3>Navigation & Functionality:</h3>
+                <ul>
+                    <li><span class="badge-demo click-next">Save and Next</span> Saves your chosen option and moves forward.</li>
+                    <li><span class="badge-demo click-clear">Clear Response</span> Deselects your answer for the active question.</li>
+                    <li><span class="badge-demo click-bookmark">Bookmark</span> Flags a question for quick tracking in the layout panel.</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p><i class="ri-error-warning-line"></i> <strong>Important:</strong> Do not close the window tabs or perform page refreshes mid-exam to protect your response data state.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn" id="acknowledgeInstructionsBtn" style="padding: 10px 20px;">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="exam.js"></script>
+</body>
+</html>

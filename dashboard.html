@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Exam Portal</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Table Styling for History Section */
+        .history-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .history-table th, .history-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .history-table th {
+            color: #64748b;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
+            font-weight: 500;
+        }
+        /* Style for Sidebar links to look clean */
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="logo">ExamPro</div>
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="#"><i class="ri-dashboard-line"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="#"><i class="ri-book-open-line"></i> My Exams</a>
+                </li>
+                <li class="admin-only">
+                    <a href="manage-students.html" target="_blank">
+                        <i class="ri-user-add-line"></i> Manage Students
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a href="create-test.html" target="_blank">
+                        <i class="ri-file-add-line"></i> Create Test
+                    </a>
+                </li>
+                <li>
+                    <a href="#"><i class="ri-settings-3-line"></i> Settings</a>
+                </li>
+            </ul>
+            <button class="logout-btn" id="logoutBtn"><i class="ri-logout-box-r-line"></i> Logout</button>
+        </nav>
+
+        <main class="content">
+            <header>
+                <h1 id="welcomeUser">Welcome, User!</h1>
+                <div class="user-profile">
+                    <span id="roleBadge">Student</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User">
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedCount">0 Exams</p>
+                </div>
+                
+                <div class="stat-card admin-only">
+                    <h3>Total Students</h3>
+                    <p id="totalStudentsCount">148</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Last Score</h3>
+                    <p id="avgScoreText">0%</p>
+                </div>
+            </div>
+
+            <section class="action-area">
+                <h2>Quick Actions</h2>
+                <div class="action-btns">
+                    <button class="btn-primary" onclick="window.location.href='exam.html'">
+                        <i class="ri-play-line"></i> Start Scheduled Exam
+                    </button>
+
+                    <button class="btn-outline" id="resetDataBtn" style="color: #ef4444; border-color: #ef4444;">
+                        <i class="ri-delete-bin-line"></i> Reset History
+                    </button>
+
+                    <button class="btn-outline admin-only" onclick="window.open('create-test.html', '_blank')">View All Questions</button>
+                </div>
+            </section>
+
+            <section class="history-card">
+                <h2>Recent Exam Attempts</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examHistoryBody">
+                        </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

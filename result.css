@@ -1,0 +1,75 @@
+:root {
+    --success: #10b981;
+    --danger: #ef4444;
+    --primary: #4361ee;
+    --bg-gray: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background: var(--bg-gray); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+.result-card {
+    background: #fff;
+    width: 450px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.winner-icon { font-size: 50px; color: #facc15; margin-bottom: 10px; }
+.result-header h1 { font-size: 22px; color: #1e293b; }
+.result-header p { color: #94a3b8; font-size: 13px; margin-top: 5px; }
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 13px;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+.pass { background: #dcfce7; color: #15803d; }
+.fail { background: #fee2e2; color: #b91c1c; }
+
+/* Score Circle */
+.circular-progress {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px auto;
+    position: relative;
+    transition: background 1s ease-in-out;
+}
+.circular-progress::before {
+    content: ""; position: absolute;
+    width: 120px; height: 120px;
+    border-radius: 50%; background: #fff;
+}
+.progress-value { position: relative; font-size: 28px; font-weight: 800; color: #1e293b; }
+
+/* Stats Grid */
+.stats-grid { display: grid; gap: 12px; margin: 25px 0; }
+.stat-item {
+    display: flex; align-items: center; gap: 15px;
+    padding: 12px; background: #f1f5f9; border-radius: 12px;
+}
+.stat-info { text-align: left; }
+.label { display: block; font-size: 11px; color: #64748b; }
+.value { font-weight: 700; color: #1e293b; }
+
+.green { color: var(--success); }
+.red { color: var(--danger); }
+.blue { color: var(--primary); }
+
+.action-footer { display: flex; gap: 10px; margin-top: 20px; }
+.btn-primary, .btn-outline {
+    flex: 1; padding: 12px; border-radius: 10px; cursor: pointer;
+    font-weight: 600; border: none; transition: 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-outline { background: #fff; border: 1px solid #e2e8f0; color: #64748b; }
